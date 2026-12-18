@@ -16,7 +16,6 @@ public class CameraFollow : MonoBehaviour
     public float maxXPos;
     public Transform target;
     public float cameraSpeed = 5;
-    public float bottomGap = 5f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
@@ -52,8 +51,7 @@ public class CameraFollow : MonoBehaviour
         Vector3 currentPos = transform.position;
         //modify to a clamp of x min and max values... if you wanted more functionality - here is where you would modify the camera positions
         currentPos.x = Mathf.Clamp(target.position.x , minXPos , maxXPos);
-        float feetY = target.GetComponent<Collider2D>().bounds.min.y;
-        currentPos.y = feetY + GetComponent<Camera>().orthographicSize - bottomGap;
+        currentPos.y = target.position.y;
 
         //currentPos.y = Mathf.Clamp
         currentPos.x = Mathf.MoveTowards(transform.position.x, currentPos.x, cameraSpeed * Time.deltaTime);

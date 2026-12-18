@@ -9,6 +9,7 @@ public class Shoot : MonoBehaviour
     [SerializeField] private Transform spawnPointLeft;
     [SerializeField] private Transform spawnPointRight;
     [SerializeField] private Projectile projectilePrefab;
+    [SerializeField] private bool spriteFacesLeft = false;
 
     private Vector2 leftShotVelocity;
 
@@ -44,7 +45,9 @@ public class Shoot : MonoBehaviour
 
         Projectile curProjectile;
 
-        if (!sr.flipX)
+        bool facingLeft = sr.flipX != spriteFacesLeft;
+
+        if (!facingLeft)
         {
             curProjectile = Instantiate(projectilePrefab, spawnPointRight.position, Quaternion.identity);
             curProjectile.SetVelocity(initShotVelocity); 

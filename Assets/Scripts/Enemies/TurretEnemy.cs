@@ -42,7 +42,7 @@ public class TurretEnemy : BaseEnemy
             return; // Exit if playerInstance is null
         }
 
-        sr.flipX = (playerInstance.transform.position.x < transform.position.x);
+        sr.flipX = (playerInstance.transform.position.x > transform.position.x);
 
         if (!CheckDistance())
         {

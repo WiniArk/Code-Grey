@@ -15,6 +15,7 @@ public class PlayerController : MonoBehaviour
     public float jumpForcePowerup = 10;
     public float dashDistance = 5f;
     public float dashTime = 0.2f;
+    public bool hasAccessKey = false;
     #endregion
 
     #region Component References
