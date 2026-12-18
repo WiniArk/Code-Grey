@@ -1,0 +1,263 @@
+fileFormatVersion: 2
+guid: ecfa587071f264c4394059edb4eeb88c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3393881894269915992
+    second: Pudgie_IdleAttack_0
+  - first:
+      213: 3593458926468765845
+    second: Pudgie_IdleAttack_1
+  - first:
+      213: -3672200284869876806
+    second: Pudgie_IdleAttack_2
+  - first:
+      213: -6581283654609041053
+    second: Pudgie_IdleAttack_3
+  - first:
+      213: 805481314119184109
+    second: Pudgie_IdleAttack_4
+  - first:
+      213: 1226993324315585478
+    second: Pudgie_IdleAttack_5
+  - first:
+      213: -7170693148004827233
+    second: Pudgie_IdleAttack_6
+  - first:
+      213: 1058291495722649949
+    second: Pudgie_IdleAttack_7
+  - first:
+      213: 6909302152851599701
+    second: Pudgie_IdleAttack_8
+  - first:
+      213: 4482705829048091633
+    second: Pudgie_IdleAttack_9
+  - first:
+      213: -959718048270935618
+    second: Pudgie_IdleAttack_10
+  - first:
+      213: 1339245595989876739
+    second: Pudgie_IdleAttack_11
+  - first:
+      213: 4158686829025752420
+    second: Pudgie_IdleAttack_12
+  - first:
+      213: -1806263352846941591
+    second: Pudgie_IdleAttack_13
+  - first:
+      213: -3739874493727839362
+    second: Pudgie_IdleAttack_14
+  - first:
+      213: 4116993826626001566
+    second: Pudgie_IdleAttack_15
+  - first:
+      213: -6328461901259342124
+    second: Pudgie_IdleAttack_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 130
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: IdleAttack_02
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 117
+        width: 727
+        height: 581
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b54fc7389efbcdf4aafdbbb90c8d8f2e
+      internalID: -210772988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IdleAttack_01
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 114
+        width: 447
+        height: 578
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e7b3359915a42b47bc8ed359bdd700d
+      internalID: 1676288654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IdleAttack_03
+      rect:
+        serializedVersion: 2
+        x: 1626
+        y: 114
+        width: 391
+        height: 538
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78909a04f69cf834d9dee63381eb94a5
+      internalID: -409665411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 09712567c80786b499a5f2de123031cd
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      IdleAttack_01: 1676288654
+      IdleAttack_02: -210772988
+      IdleAttack_03: -409665411
+      Pudgie_IdleAttack_0: -3393881894269915992
+      Pudgie_IdleAttack_10: -959718048270935618
+      Pudgie_IdleAttack_11: 1339245595989876739
+      Pudgie_IdleAttack_2: -3672200284869876806
+      Pudgie_IdleAttack_3: -6581283654609041053
+      Pudgie_IdleAttack_4: 805481314119184109
+      Pudgie_IdleAttack_5: 1226993324315585478
+      Pudgie_IdleAttack_6: -7170693148004827233
+      Pudgie_IdleAttack_7: 1058291495722649949
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

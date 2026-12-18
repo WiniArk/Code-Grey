@@ -28,17 +28,9 @@ public class GroundCheck : MonoBehaviour
     // Update is called once per frame
     public bool CheckGround()
     {
-        if (rb.linearVelocityY <= 0f)
+        if (!isGrounded && rb.linearVelocityY <= 0 || isGrounded)
         {
-            isGrounded = Physics2D.OverlapCircle(
-                groundCheckPos,
-                groundCheckRadius,
-                groundLayer
-            );
-        }
-        else
-        {
-            isGrounded = false;
+            isGrounded = Physics2D.OverlapCircle(groundCheckPos, groundCheckRadius, groundLayer);
         }
 
         return isGrounded;

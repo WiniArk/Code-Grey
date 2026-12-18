@@ -6,7 +6,6 @@ public class SimplePickup : MonoBehaviour
     {
         Health,
         JumpBoost,
-        AccessKey
     }
 
     [SerializeField] private PickupType type;
@@ -21,16 +20,12 @@ public class SimplePickup : MonoBehaviour
             {
 
                 case PickupType.Health:
-                    controller.lives++;
+                    GameManager.Instance.lives++;
                     break;
 
 
                 case PickupType.JumpBoost:
                     controller.JumpForceChange();
-                    break;
-
-                case PickupType.AccessKey:
-                    controller.hasAccessKey = true;
                     break;
             }
 

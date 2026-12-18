@@ -16,52 +16,61 @@ public class CameraFollow : MonoBehaviour
     public float maxXPos;
     public Transform target;
     public float cameraSpeed = 5;
-    public float verticalThreshold = 2f;
-    private float originalY;
+    public float bottomGap = 5f;
 
-    void Start()
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Awake()
     {
-         originalY = transform.position.y;
-
-        if (target == null)
-        {
-            GameObject player = GameObject.FindGameObjectWithTag("Player");
-            if (player == null)
-            {
-                Debug.LogError("No Target assigned as player. Please include valid reference in the camera follow script");
-                return;
-            }
-            target = player.transform;
-        } 
+        GameManager.Instance.OnPlayerSpawned += OnPlayerSpawnCallback;
+        GameManager.Instance.OnPlayerRespawned += OnPlayerRespawnedCallback;
     }
 
+    private void OnDestroy()
+    {
+        GameManager.Instance.OnPlayerSpawned -= OnPlayerSpawnCallback;
+        GameManager.Instance.OnPlayerRespawned -= OnPlayerRespawnedCallback;
+    }
+
+    void OnPlayerSpawnCallback(PlayerController pc) => target = pc.transform;
+    void OnPlayerRespawnedCallback(PlayerController pc) => transform.position = new Vector3(pc.transform.position.x, pc.transform.position.y, transform.position.z);
+
+    //regular update function is specifically linked to the computers tick rate - useful for input handling / rendering
+    //fixed update runs on an exact fixed time (60FPS = 1/60 = 0.0166666s) - this is useful for physics as a proper fixed update that is decoumpled from rendering
+    //allows for more consistent physics behaviour.
+    //Late update is the last update in a frame after all fixed update and update cycles have run. Unity specifics that LateUpdate is generally useful for camera movement as it is the last thing that will happen in a frame.
+
+    // Update is called once per frame
     void LateUpdate()
     {
-        if (target == null)
+        if (target == null) //this is an exit condition if object need to be run doesn't exist.
         {
+            //TryGetPlayerInstance();
             return;
         }
         
+        //we need to capture current position in order to modify the x position for this update
         Vector3 currentPos = transform.position;
-        
+        //modify to a clamp of x min and max values... if you wanted more functionality - here is where you would modify the camera positions
         currentPos.x = Mathf.Clamp(target.position.x , minXPos , maxXPos);
+        float feetY = target.GetComponent<Collider2D>().bounds.min.y;
+        currentPos.y = feetY + GetComponent<Camera>().orthographicSize - bottomGap;
 
-        float targetY = originalY;
-
-        // Only move the camera up when Pudgie jumps high enough 
-        if  (target.position.y > originalY + verticalThreshold)
-        {
-            targetY = target.position.y - verticalThreshold;
-        }
-
-        currentPos.y = Mathf.MoveTowards(
-            currentPos.y,
-            targetY,
-            cameraSpeed * Time.deltaTime
-        );
-        
+        //currentPos.y = Mathf.Clamp
+        currentPos.x = Mathf.MoveTowards(transform.position.x, currentPos.x, cameraSpeed * Time.deltaTime);
 
         transform.position = currentPos;
+
         
     }
+
+    //void TryGetPlayerInstance()
+    //{
+    //    PlayerController player = GameManager.Instance.PlayerInstance;
+    //    if (player == null)
+    //    {
+    //        Debug.LogError("No Target assigned as player. Please include valid reference in the camera follow script");
+    //        return;
+    //    }
+    //    target = player.transform;
+    //}
 }

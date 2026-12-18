@@ -10,12 +10,11 @@ public class PlayerController : MonoBehaviour
     public float moveSpeed = 5f;
     public float jumpForce = 5f;
     public int maxJumps = 2;
-    public int maxLives = 9;
+    //public int maxLives = 9;
     public float initialPowerupDuration = 5f;
     public float jumpForcePowerup = 10;
     public float dashDistance = 5f;
     public float dashTime = 0.2f;
-    public bool hasAccessKey = false;
     #endregion
 
     #region Component References
@@ -52,45 +51,45 @@ public class PlayerController : MonoBehaviour
     //if lives is greater than maxLives, set it to maxLives
     //if lives is less than 0, set it to 0 - and go to game over
    
-    private int _lives = 3;
-    public int lives
-    {
-        get { return _lives; }
-        set
-        {
-            if (value >= maxLives)
-            {
-                _lives = maxLives;
-            }
-            else if (value < 0)
-            {
-                _lives = 0;
-                //go to game over
-            }
-            else if (_lives > value)
-            {
-                _lives = value;
-                //respawn player
-            }
-            else
-            {
-                _lives = value;
-            }
+    //private int _lives = 3;
+    //public int lives
+    //{
+    //    get { return _lives; }
+    //    set
+    //    {
+    //        if (value >= maxLives)
+    //        {
+    //            _lives = maxLives;
+    //        }
+    //        else if (value < 0)
+    //        {
+    //            _lives = 0;
+    //            //go to game over
+    //        }
+    //        else if (_lives > value)
+    //        {
+    //            _lives = value;
+    //            //respawn player
+    //        }
+    //        else
+    //        {
+    //            _lives = value;
+    //        }
 
-            Debug.Log($"Lives have changed to {_lives}");
-        }
-    }
+    //        Debug.Log($"Lives have changed to {_lives}");
+    //    }
+    //}
 
-    private int _score = 0;
-    public int score
-    {
-        get { return _score; }
-        set
-        {
-            value = Mathf.Max(0, value);
-            _score = value;
-        }
-    }
+    //private int _score = 0;
+    //public int score
+    //{
+    //    get { return _score; }
+    //    set
+    //    {
+    //        value = Mathf.Max(0, value);
+    //        _score = value;
+    //    }
+    //}
     #endregion
 
     #region Properties
@@ -104,6 +103,8 @@ public class PlayerController : MonoBehaviour
     private Coroutine jumpForceCoroutine = null;
     #endregion
 
+    Shoot shoot;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -112,17 +113,25 @@ public class PlayerController : MonoBehaviour
         bc = GetComponent<BoxCollider2D>();
         anim = GetComponent<Animator>();
 
+        shoot = GetComponent<Shoot>();
+
         gndChk = GetComponent<GroundCheck>();
         gndChk.Init(bc, rb);
 
         rb.sleepMode = RigidbodySleepMode2D.NeverSleep;
-        initialJumpForce = jumpForce;
+        shoot.OnShotFired += (velocity) =>
+        {
+            isDashing = true;
+            rb.gravityScale = 0f;
+            rb.AddForceX(-velocity.x, ForceMode2D.Impulse);
+            AudioPlayback.Instance.RequestOneShotSound(AudioPlayback.Instance.fireSound, gameObject, AudioPlayback.Instance.sfxMixer);
+        }; // Apply recoil force when a shot is fired
     }
 
     // Update is called once per frame
     void Update()
     {
-
+        AnimatorStateInfo stateInfo = anim.GetCurrentAnimatorStateInfo(0);
         gndChk.CheckGround();
 
         //collect inputs for current frame
@@ -142,6 +151,7 @@ public class PlayerController : MonoBehaviour
                 gndChk.SetGroundAfterJump();
                 rb.linearVelocityY = 0f;
                 rb.AddForceY(jumpForce, ForceMode2D.Impulse);
+                AudioPlayback.Instance.RequestOneShotSound(AudioPlayback.Instance.jumpSound, gameObject, AudioPlayback.Instance.sfxMixer);
             }
 
             if (dashInput && !isDashing)
@@ -169,9 +179,19 @@ public class PlayerController : MonoBehaviour
 
 
         // Update animator parameters
-        anim.SetBool("IsGrounded", gndChk.isGrounded);
-        anim.SetFloat("Speed", Mathf.Abs(moveX));
-        anim.SetFloat("VerticalVelocity", rb.linearVelocityY);
+        anim.SetBool("isGrounded", gndChk.isGrounded);
+        anim.SetFloat("moveX", Mathf.Abs(moveX));
+        if (fireInput)
+        {
+            anim.SetTrigger("attack");
+            //Debug.LogError("PlayerController: Fire input detected");
+            rb.linearVelocityY = 0f; // Reset vertical velocity when firing
+        }
+        
+        if (!stateInfo.IsName("Attack") && !fireInput)
+        {
+            anim.SetFloat("YVel", rb.linearVelocityY);
+        }
     }
 
     void SpriteFlip(float moveX) => sr.flipX = (moveX < 0f);
@@ -209,5 +229,20 @@ public class PlayerController : MonoBehaviour
         jumpForce = initialJumpForce;
         jumpForceCoroutine = null;
         currentPowerupDuration = 0f;
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Squish") && rb.linearVelocityY <= 0f)
+        {
+            BaseEnemy enemy = collision.GetComponentInParent<BaseEnemy>();
+            if (enemy != null)
+            {
+                enemy.TakeDamage(0, DamageType.JumpedOn);
+                rb.linearVelocityY = 0;
+                rb.AddForceY(jumpForce, ForceMode2D.Impulse);
+                AudioPlayback.Instance.RequestOneShotSound(AudioPlayback.Instance.stompSound, gameObject, AudioPlayback.Instance.sfxMixer);
+            }
+        }
     }
 }
